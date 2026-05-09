@@ -1,0 +1,1105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PEPERIKSAAN PERTENGAHAN TAHUN 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{font-size:16px}
+html.font-resize-1{font-size:15px}
+html.font-resize-2{font-size:17px}
+html.font-resize-3{font-size:18px}
+html.font-resize-4{font-size:19px}
+body{width:100%;height:100%;overflow:hidden;font-family:'Inter',system-ui,-apple-system,sans-serif;background:#eef1f5;color:#1e293b}
+.deck{width:100vw;height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#eef1f5}
+.slide-container{aspect-ratio:16/9;width:min(100vw,calc(100vh*16/9));height:min(100vh,calc(100vw*9/16));position:relative;overflow:hidden;background:#fff;border-radius:10px;box-shadow:0 6px 32px rgba(0,0,0,.1)}
+.slide{--text-fit:1;position:absolute;inset:0;display:flex;flex-direction:column;padding:clamp(16px,2.2vw,36px);opacity:0;pointer-events:none;transition:opacity .35s ease;overflow:hidden}
+.slide.active{opacity:1;pointer-events:auto}
+.slide-header{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:clamp(8px,.9vw,16px);flex-shrink:0}
+.slide-header .part-label{font-size:clamp(calc(.78rem * var(--text-fit)), calc(1.05vw * var(--text-fit)), calc(1.1rem * var(--text-fit)));font-weight:600;color:#2563eb;text-transform:uppercase;letter-spacing:.5px}
+.slide-header .slide-num{font-size:clamp(calc(.68rem * var(--text-fit)), calc(.85vw * var(--text-fit)), calc(.9rem * var(--text-fit)));color:#64748b}
+.slide-body{flex:1;display:flex;flex-direction:column;min-height:0}
+.title-slide{align-items:center;justify-content:center;text-align:center;background:linear-gradient(160deg,#dbeafe 0%,#eff6ff 20%,#ffffff 40%,#ffffff 60%,#eef2ff 80%,#e0e7ff 100%)}
+.title-accent{position:absolute;top:0;left:0;right:0;height:5px;background:linear-gradient(90deg,#2563eb,#7c3aed,#2563eb);z-index:1}
+.title-slide h1{font-size:clamp(calc(1.8rem * var(--text-fit)), calc(3.5vw * var(--text-fit)), calc(3.5rem * var(--text-fit)));font-weight:700;margin-bottom:clamp(8px,.8vw,14px);letter-spacing:-.5px;background:linear-gradient(135deg,#1e3a5f,#2563eb);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.title-slide .subtitle{font-size:clamp(calc(1rem * var(--text-fit)), calc(1.5vw * var(--text-fit)), calc(1.6rem * var(--text-fit)));color:#475569;margin-bottom:clamp(10px,1.2vw,20px);font-weight:500;letter-spacing:.3px}
+.title-slide .divider{width:clamp(48px,6vw,80px);height:3px;background:linear-gradient(90deg,#2563eb,#7c3aed);border-radius:2px;margin:0 auto clamp(12px,1.4vw,22px);opacity:.5}
+.title-slide .parts-wrapper{background:rgba(255,255,255,.65);border:1px solid rgba(37,99,235,.1);border-radius:12px;padding:clamp(10px,1.2vw,22px) clamp(20px,2.5vw,40px);box-shadow:0 2px 12px rgba(37,99,235,.05)}
+.title-slide .parts-list{list-style:none;font-size:clamp(calc(.75rem * var(--text-fit)), calc(1.05vw * var(--text-fit)), calc(1.1rem * var(--text-fit)));color:#475569;line-height:2.2;text-align:left}
+.title-slide .parts-list li::before{content:"\2022";color:#2563eb;font-weight:700;margin-right:10px}
+.title-slide .click-hint{font-size:clamp(calc(.7rem * var(--text-fit)), calc(.95vw * var(--text-fit)), calc(1rem * var(--text-fit)));color:#94a3b8;margin-top:clamp(12px,1.5vw,28px);animation:pulse 2s infinite;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:clamp(4px,.4vw,8px)}
+.title-slide .click-hint .arrow{display:inline-block;font-size:clamp(calc(.85rem * var(--text-fit)), calc(1.1vw * var(--text-fit)), calc(1.2rem * var(--text-fit)));animation:bounceRight 1.5s infinite}
+.title-slide .title-footer{position:absolute;bottom:clamp(12px,1.5vw,24px);left:0;right:0;text-align:center;font-size:clamp(calc(.65rem * var(--text-fit)), calc(.8vw * var(--text-fit)), calc(.85rem * var(--text-fit)));color:#94a3b8;letter-spacing:.3px}
+@keyframes bounceRight{0%,100%{transform:translateX(0)}50%{transform:translateX(4px)}}
+@keyframes pulse{0%,100%{opacity:.4}50%{opacity:1}}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,1.6vw,28px);flex:1;min-height:0}
+.col{display:flex;flex-direction:column;min-height:0;overflow:hidden}
+.qa-card{background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:clamp(10px,1.1vw,18px);flex:1;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.04)}
+.qa-card .q-num{font-weight:700;font-size:clamp(calc(.9rem * var(--text-fit)), calc(1.5vw * var(--text-fit)), calc(1.5rem * var(--text-fit)));color:#1d4ed8;margin-bottom:clamp(5px,.6vw,10px);flex-shrink:0}
+.qa-card .q-passage{font-size:clamp(calc(.9rem * var(--text-fit)), calc(1.5vw * var(--text-fit)), calc(1.5rem * var(--text-fit)));line-height:1.5;margin-bottom:clamp(6px,.8vw,14px);flex-shrink:0}
+.qa-card .q-passage p{margin-bottom:clamp(3px,.35vw,7px)}
+.qa-card .q-passage .data-table{width:100%;border-collapse:collapse;margin:clamp(5px,.6vw,10px)0;font-size:clamp(calc(.9rem * var(--text-fit)), calc(1.5vw * var(--text-fit)), calc(1.5rem * var(--text-fit)))}
+.qa-card .q-passage .data-table td{border:1px solid #e2e8f0;padding:clamp(3px,.35vw,7px)clamp(5px,.6vw,10px)}
+.qa-card .q-passage .data-table th{background:#f1f5f9;border:1px solid #e2e8f0;padding:clamp(3px,.35vw,7px)clamp(5px,.6vw,10px);font-weight:600;text-align:left}
+.qa-card .question-text{font-size:clamp(calc(.9rem * var(--text-fit)), calc(1.5vw * var(--text-fit)), calc(1.5rem * var(--text-fit)));font-weight:500;margin-bottom:clamp(6px,.7vw,12px);flex-shrink:0;color:#1e293b}
+.options{display:flex;flex-direction:column;gap:clamp(5px,.5vw,9px);margin-top:auto}
+.option{display:flex;align-items:center;gap:clamp(7px,.7vw,12px);padding:clamp(6px,.55vw,11px)clamp(10px,1vw,16px);border:2px solid #e2e8f0;border-radius:8px;cursor:pointer;font-size:clamp(calc(.9rem * var(--text-fit)), calc(1.5vw * var(--text-fit)), calc(1.5rem * var(--text-fit)));line-height:1.4;transition:all .15s;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.03)}
+.option:hover{border-color:#93c5fd;background:#eff6ff;box-shadow:0 2px 6px rgba(37,99,235,.08)}
+.option.selected{border-color:#2563eb;background:#dbeafe;box-shadow:0 2px 8px rgba(37,99,235,.12)}
+.option.correct{border-color:#16a34a;background:#dcfce7;box-shadow:0 2px 8px rgba(22,163,74,.12)}
+.option.wrong{border-color:#dc2626;background:#fee2e2;box-shadow:0 2px 8px rgba(220,38,38,.12)}
+.option.disabled{cursor:default;opacity:.85}
+.option .letter{display:inline-flex;align-items:center;justify-content:center;width:clamp(28px,2.8vw,40px);height:clamp(28px,2.8vw,40px);border-radius:50%;background:#e2e8f0;font-weight:600;font-size:clamp(calc(.9rem * var(--text-fit)), calc(1.5vw * var(--text-fit)), calc(1.5rem * var(--text-fit)));flex-shrink:0;transition:all .15s}
+.option.selected .letter{background:#2563eb;color:#fff}
+.option.correct .letter{background:#16a34a;color:#fff}
+.option.wrong .letter{background:#dc2626;color:#fff}
+.passage-text{font-size:clamp(calc(.9rem * var(--text-fit)), calc(1.5vw * var(--text-fit)), calc(1.5rem * var(--text-fit)));line-height:1.5;padding:clamp(8px,.8vw,14px);background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;flex:1}
+.passage-text p{margin-bottom:clamp(5px,.55vw,9px)}
+.error-word{font-weight:700;color:#2563eb;border-bottom:2px dotted #2563eb;cursor:pointer;transition:all .15s;padding:0 3px;border-radius:3px}
+.error-word:hover{background:#dbeafe;border-radius:3px}
+.error-word.selected{background:#dbeafe;border-radius:3px;border-bottom-color:#1d4ed8;color:#1d4ed8}
+.error-word.answered-correct{color:#16a34a;border-bottom:2px solid #16a34a;background:#dcfce7}
+.error-word.answered-wrong{color:#dc2626;text-decoration:line-through;border-bottom:none}
+.error-word.answered-wrong::after{content:attr(data-correct);color:#16a34a;font-weight:700;text-decoration:none;display:inline-block;padding:0 4px 0 6px;background:#dcfce7;border-radius:3px;border-bottom:2px solid #16a34a;margin-left:2px}
+.table-fill{width:100%;border-collapse:collapse;font-size:clamp(calc(.9rem * var(--text-fit)), calc(1.5vw * var(--text-fit)), calc(1.5rem * var(--text-fit)))}
+.table-fill th,.table-fill td{border:1px solid #e2e8f0;padding:clamp(5px,.5vw,10px)clamp(8px,.8vw,14px);text-align:left;vertical-align:top}
+.table-fill th{background:#f1f5f9;font-weight:600}
+.table-fill .blank-cell,.word-table .blank-cell{background:#fefce8;border:2px dashed #facc15;cursor:pointer;min-width:clamp(80px,12vw,160px);transition:all .2s;display:inline-block;padding:3px clamp(6px,.5vw,10px);border-radius:4px;color:transparent;user-select:none}
+.table-fill .blank-cell::before,.word-table .blank-cell::before{content:"\00a0\00a0\00a0\00a0\00a0\00a0\00a0\00a0";color:#94a3b8;font-weight:400}
+.table-fill .blank-cell:hover,.word-table .blank-cell:hover{background:#fef08a;border-color:#eab308}
+.table-fill .blank-cell.filled,.word-table .blank-cell.filled{background:#f0fdf4;border-color:#16a34a;border-style:solid;cursor:default;font-weight:600;color:#16a34a}
+.table-fill .blank-cell.filled::before,.word-table .blank-cell.filled::before{content:none}
+.short-blank{display:flex;align-items:flex-start;gap:clamp(5px,.5vw,9px);margin-bottom:clamp(5px,.5vw,9px);flex-wrap:wrap}
+.short-blank .sb-label{font-weight:600;font-size:clamp(calc(.9rem * var(--text-fit)), calc(1.5vw * var(--text-fit)), calc(1.5rem * var(--text-fit)));min-width:clamp(40px,4.5vw,56px);flex-shrink:0;padding-top:clamp(5px,.45vw,9px)}
+.short-blank .sb-stem{font-size:clamp(calc(.9rem * var(--text-fit)), calc(1.5vw * var(--text-fit)), calc(1.5rem * var(--text-fit)));padding-top:clamp(5px,.45vw,9px)}
+.short-blank .sb-cell{display:inline-flex;align-items:center;padding:clamp(3px,.35vw,7px)clamp(10px,.9vw,14px);border:2px dashed #facc15;border-radius:5px;font-size:clamp(calc(.9rem * var(--text-fit)), calc(1.5vw * var(--text-fit)), calc(1.5rem * var(--text-fit)));cursor:pointer;transition:all .2s;background:#fefce8;min-height:clamp(28px,2.8vw,38px);color:transparent;user-select:none}
+.short-blank .sb-cell::before{content:"\00a0\00a0\00a0\00a0\00a0\00a0\00a0\00a0\00a0\00a0\00a0\00a0\00a0\00a0";color:#94a3b8;font-weight:400;white-space:nowrap}
+.short-blank .sb-cell:hover{background:#fef08a;border-color:#eab308}
+.short-blank .sb-cell.filled{background:#f0fdf4;border-color:#16a34a;border-style:solid;color:#16a34a;font-weight:600;cursor:default}
+.short-blank .sb-cell.filled::before{content:none}
+.word-table{width:100%;border-collapse:collapse;font-size:clamp(calc(.9rem * var(--text-fit)), calc(1.5vw * var(--text-fit)), calc(1.5rem * var(--text-fit)));margin-top:clamp(8px,.8vw,14px)}
+.word-table th,.word-table td{border:1px solid #e2e8f0;padding:clamp(5px,.5vw,10px)clamp(8px,.8vw,14px);text-align:left}
+.word-table th{background:#f1f5f9;font-weight:600}
+.answer-table{width:100%;margin:0;border-collapse:separate;border-spacing:clamp(8px,.8vw,14px);flex:1}
+.answer-table .answer-item{display:table-cell;padding:clamp(16px,1.8vw,32px)clamp(16px,1.8vw,32px);border:2px solid #e2e8f0;border-radius:12px;cursor:pointer;background:#fff;transition:all .15s;text-align:center;vertical-align:middle}
+.answer-table .answer-item:hover{border-color:#93c5fd}
+.answer-table .answer-item.revealed{border-color:#16a34a;background:#f0fdf4}
+.answer-table .q-label{display:block;font-size:clamp(.9rem,1.4vw,1.6rem);color:#64748b;font-weight:500;margin-bottom:clamp(6px,.5vw,12px)}
+.answer-table .q-answer{display:block;font-size:clamp(2.5rem,6vw,7rem);font-weight:700;color:#16a34a;min-height:1.2em}
+.answer-table .q-answer.hidden{color:transparent;background:#e2e8f0;border-radius:10px;user-select:none;min-width:80%;display:block;padding:clamp(4px,.4vw,10px)0}
+.answer-item .q-answer.hidden{color:transparent;background:#e2e8f0;border-radius:6px;user-select:none;min-width:clamp(40px,5vw,60px)}
+.answer-table.word-keys .answer-item .q-answer{display:block;font-size:clamp(1.2rem,2.4vw,2.4rem);font-weight:700;color:#16a34a;min-height:1.2em}
+.answer-table.word-keys .answer-item .q-answer.hidden{color:transparent;background:#e2e8f0;border-radius:10px;user-select:none;min-width:clamp(60px,8vw,120px);padding:clamp(4px,.4vw,10px)0}
+.reveal-all-btn{display:block;margin:0 auto clamp(8px,.7vw,12px);padding:clamp(7px,.55vw,11px)clamp(18px,2vw,32px);background:#2563eb;color:#fff;border:none;border-radius:8px;font-size:clamp(calc(.9rem * var(--text-fit)), calc(1.5vw * var(--text-fit)), calc(1.5rem * var(--text-fit)));font-weight:500;cursor:pointer;transition:background .15s;font-family:inherit;box-shadow:0 2px 6px rgba(37,99,235,.2)}
+.reveal-all-btn:hover{background:#1d4ed8;box-shadow:0 3px 10px rgba(37,99,235,.3)}
+.gap-section{display:grid;grid-template-rows:1fr auto;flex:1;min-height:0;gap:clamp(6px,.7vw,14px)}
+.gap-passage{font-size:clamp(calc(.9rem * var(--text-fit)), calc(1.5vw * var(--text-fit)), calc(1.5rem * var(--text-fit)));line-height:1.5;padding:clamp(8px,.8vw,14px);background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;flex:1;overflow-y:auto}
+.gap-passage p{margin-bottom:clamp(5px,.55vw,9px)}
+.gap-passage .gap-slot{display:inline-block;min-width:clamp(48px,4vw,64px);padding:clamp(1px,.15vw,3px)clamp(8px,.6vw,12px);border:2px dashed #2563eb;border-radius:20px;cursor:pointer;text-align:center;font-weight:600;color:#2563eb;transition:all .2s;margin:0 2px;background:#eff6ff;line-height:1.7;font-size:clamp(calc(.85rem * var(--text-fit)), calc(1.3vw * var(--text-fit)), calc(1.3rem * var(--text-fit)))}
+.gap-passage .gap-slot.filled{background:#dbeafe;border:2px solid #2563eb;color:#1d4ed8}
+.gap-passage .gap-slot:hover{background:#dbeafe;border-color:#60a5fa}
+.cards-pool{display:grid;grid-template-columns:1fr 1fr;gap:clamp(5px,.5vw,10px);flex-shrink:0;margin-top:clamp(6px,.6vw,10px)}
+.sentence-card{padding:clamp(6px,.55vw,11px)clamp(10px,.9vw,16px);border:2px solid #e2e8f0;border-left:4px solid #2563eb;border-radius:10px;cursor:pointer;font-size:clamp(calc(.82rem * var(--text-fit)), calc(1.2vw * var(--text-fit)), calc(1.2rem * var(--text-fit)));line-height:1.4;transition:all .15s;background:#fff;display:flex;align-items:flex-start;gap:clamp(8px,.7vw,12px);box-shadow:0 1px 3px rgba(0,0,0,.04)}
+.sentence-card:hover{border-color:#93c5fd;border-left-color:#93c5fd;background:#fafbff;box-shadow:0 2px 8px rgba(37,99,235,.1);transform:translateY(-1px)}
+.sentence-card .card-label{font-weight:700;color:#fff;flex-shrink:0;min-width:clamp(26px,2.2vw,32px);height:clamp(26px,2.2vw,32px);display:inline-flex;align-items:center;justify-content:center;border-radius:50%;font-size:clamp(calc(.75rem * var(--text-fit)), calc(1vw * var(--text-fit)), calc(1rem * var(--text-fit)));background:#2563eb}
+.sentence-card.placed{opacity:.45;pointer-events:none;border-color:#e2e8f0;border-left-color:#e2e8f0;background:#f8fafc;box-shadow:none;transform:none}
+.passage-answers{font-size:clamp(calc(.9rem * var(--text-fit)), calc(1.5vw * var(--text-fit)), calc(1.5rem * var(--text-fit)));line-height:1.6;padding:clamp(10px,1vw,18px);background:#f0fdf4;border:2px solid #16a34a;border-radius:10px;flex:1;overflow-y:auto}
+.passage-answers p{margin-bottom:clamp(5px,.55vw,9px)}
+.passage-answers .ans-gap{display:inline;background:#dcfce7;border:1px solid #86efac;border-radius:6px;padding:clamp(1px,.15vw,3px)clamp(6px,.5vw,10px);font-weight:600;color:#16a34a}
+.check-btn{display:inline-block;margin-top:clamp(5px,.5vw,9px);padding:clamp(5px,.45vw,9px)clamp(14px,1.4vw,24px);background:#2563eb;color:#fff;border:none;border-radius:7px;font-size:clamp(calc(.9rem * var(--text-fit)), calc(1.5vw * var(--text-fit)), calc(1.5rem * var(--text-fit)));font-weight:500;cursor:pointer;transition:all .15s;font-family:inherit;align-self:center;box-shadow:0 2px 6px rgba(37,99,235,.2)}
+.check-btn:hover{background:#1d4ed8;box-shadow:0 3px 10px rgba(37,99,235,.3)}
+.check-btn:disabled{background:#94a3b8;cursor:default;box-shadow:none}
+.feedback{font-size:clamp(calc(.9rem * var(--text-fit)), calc(1.5vw * var(--text-fit)), calc(1.5rem * var(--text-fit)));font-weight:600;margin-top:clamp(5px,.5vw,9px);min-height:1.4em;text-align:center}
+.feedback.correct{color:#16a34a}
+.feedback.wrong{color:#dc2626}
+.instructions{font-size:clamp(calc(.9rem * var(--text-fit)), calc(1.5vw * var(--text-fit)), calc(1.5rem * var(--text-fit)));color:#475569;margin-bottom:clamp(8px,.7vw,14px);line-height:1.5;flex-shrink:0}
+.nav-bar{display:flex;align-items:center;justify-content:center;gap:clamp(8px,1vw,18px);padding:clamp(9px,1.1vw,16px);background:#fff;border-radius:0 0 10px 10px;box-shadow:0 -1px 0 #e2e8f0,0 3px 12px rgba(0,0,0,.04);width:100%;max-width:min(100vw,calc(100vh*16/9));flex-shrink:0}
+.nav-btn{background:0 0;border:2px solid #e2e8f0;border-radius:8px;padding:clamp(5px,.45vw,9px)clamp(12px,1.2vw,22px);cursor:pointer;font-size:clamp(calc(.72rem * var(--text-fit)), calc(.92vw * var(--text-fit)), calc(1rem * var(--text-fit)));color:#475569;transition:all .15s;font-family:inherit;font-weight:500}
+.nav-btn:hover{background:#f1f5f9;border-color:#94a3b8}
+.nav-btn:disabled{opacity:.35;cursor:default}
+.dots{display:flex;gap:clamp(4px,.35vw,7px);flex-wrap:nowrap}
+.dot{width:clamp(7px,.65vw,11px);height:clamp(7px,.65vw,11px);border-radius:50%;background:var(--dot-color,#cbd5e1);cursor:pointer;transition:all .2s;border:none;padding:0;flex-shrink:0;opacity:.5}
+.dot.active{background:var(--dot-color,#2563eb);transform:scale(1.35);opacity:1}
+.dot:hover{opacity:.75}
+.slide-counter{font-size:clamp(calc(.68rem * var(--text-fit)), calc(.85vw * var(--text-fit)), calc(.9rem * var(--text-fit)));color:#64748b;font-weight:500;min-width:clamp(40px,4.5vw,56px);text-align:center}
+.font-controls{display:flex;gap:clamp(3px,.3vw,6px)}
+.font-btn{width:clamp(28px,2.6vw,36px);height:clamp(26px,2.4vw,34px);display:flex;align-items:center;justify-content:center;border:2px solid #e2e8f0;border-radius:6px;cursor:pointer;font-size:clamp(calc(.65rem * var(--text-fit)), calc(.8vw * var(--text-fit)), calc(.85rem * var(--text-fit)));font-weight:600;background:#fff;color:#64748b;transition:all .15s;font-family:inherit;padding:0;line-height:1}
+.font-btn:hover{background:#f1f5f9;border-color:#94a3b8;color:#1e293b}
+.font-btn:disabled{opacity:.3;cursor:default;background:#f8fafc;border-color:#e2e8f0;color:#cbd5e1}
+.restart-btn{padding:clamp(9px,.9vw,16px)clamp(24px,2.8vw,44px);background:#2563eb;color:#fff;border:none;border-radius:10px;font-size:clamp(calc(.85rem * var(--text-fit)), calc(1.2vw * var(--text-fit)), calc(1.3rem * var(--text-fit)));font-weight:600;cursor:pointer;transition:all .15s;font-family:inherit;box-shadow:0 2px 8px rgba(37,99,235,.2)}
+.restart-btn:hover{background:#1d4ed8;box-shadow:0 4px 14px rgba(37,99,235,.3)}
+.part2-body{display:flex;flex-direction:row}
+.content-wrap{flex:1;min-width:0;display:flex;flex-direction:column;min-height:0}
+.side-panel{width:0;overflow:hidden;opacity:0;transition:width .3s ease,opacity .3s ease;background:#eef2ff;border-left:1px solid #c7d2fe;border-radius:0 8px 8px 0;display:flex;flex-direction:column;justify-content:center}
+.side-panel .ex-content{padding:clamp(10px,1vw,18px);font-size:clamp(calc(.78rem * var(--text-fit)), calc(1.05vw * var(--text-fit)), calc(1.1rem * var(--text-fit)));color:#4338ca;line-height:1.4;width:100%}
+.side-panel .ex-content .ex-q{font-weight:700;color:#1e40af}
+.side-panel .ex-content .ex-arrow{color:#94a3b8;margin:0 4px}
+.part2-body.panel-active .side-panel{width:40%;opacity:1}
+.error-options{display:flex;flex-direction:column;gap:clamp(6px,.6vw,10px);margin-top:clamp(8px,.8vw,14px)}
+.error-option{padding:clamp(8px,.7vw,14px)clamp(14px,1.4vw,24px);border:2px solid #c7d2fe;border-radius:10px;cursor:pointer;font-weight:600;font-size:clamp(calc(1rem * var(--text-fit)), calc(1.5vw * var(--text-fit)), calc(1.6rem * var(--text-fit)));transition:all .15s;background:#fff;color:#4338ca;text-align:center}
+.error-option:hover{border-color:#6366f1;background:#eef2ff}
+.error-option.chosen-correct{border-color:#16a34a;background:#dcfce7;color:#16a34a;cursor:default}
+.error-option.chosen-wrong{border-color:#dc2626;background:#fee2e2;color:#dc2626;cursor:default;text-decoration:line-through}
+.error-option.disabled{opacity:.5;cursor:default;pointer-events:none}
+.error-option.show-correct{border-color:#16a34a;background:#dcfce7;color:#16a34a;cursor:default;pointer-events:none}
+.mt-auto{margin-top:auto}
+.flex-shrink-0{flex-shrink:0}
+@media(max-width:768px){
+  .deck{justify-content:stretch;overflow:hidden}
+  .slide-container{aspect-ratio:auto;width:100vw;height:100vh;border-radius:0;overflow:hidden}
+  .slide{overflow-y:auto;-webkit-overflow-scrolling:touch;scroll-behavior:smooth;padding:clamp(10px,2.5vw,16px)clamp(12px,3vw,20px)clamp(64px,10vw,80px)}
+  .slide-header{margin-bottom:clamp(5px,1.2vw,10px)}
+  .two-col{grid-template-columns:1fr}
+  .nav-bar{position:fixed;bottom:0;left:0;max-width:100vw;border-radius:0;z-index:100;padding:clamp(8px,1.8vw,12px)clamp(10px,2.5vw,16px);padding-bottom:calc(clamp(8px,1.8vw,12px) + env(safe-area-inset-bottom,0px))}
+  .nav-btn{padding:clamp(8px,2vw,12px)clamp(14px,3vw,20px);font-size:clamp(calc(.75rem * var(--text-fit)), calc(2.8vw * var(--text-fit)), calc(.85rem * var(--text-fit)))}
+  .dot{width:clamp(10px,2.5vw,14px);height:clamp(10px,2.5vw,14px)}
+  .slide-counter{font-size:clamp(calc(.7rem * var(--text-fit)), calc(2.5vw * var(--text-fit)), calc(.8rem * var(--text-fit)));min-width:auto}
+  .option{padding:clamp(10px,2.5vw,14px)clamp(12px,3vw,16px)}
+  .option .letter{width:clamp(28px,6vw,36px);height:clamp(28px,6vw,36px)}
+  .answer-grid{gap:clamp(5px,1.2vw,8px)}
+  .answer-item{padding:clamp(5px,1.2vw,8px)clamp(8px,2vw,12px)}
+  .reveal-all-btn{padding:clamp(8px,2vw,12px)clamp(16px,4vw,24px);font-size:clamp(calc(.7rem * var(--text-fit)), calc(2.5vw * var(--text-fit)), calc(.85rem * var(--text-fit)))}
+  .font-controls{gap:clamp(6px,1.5vw,10px)}
+  .font-btn{width:clamp(34px,7vw,40px);height:clamp(32px,6vw,38px);font-size:clamp(calc(.7rem * var(--text-fit)), calc(2.5vw * var(--text-fit)), calc(.85rem * var(--text-fit)))}
+  .instructions{margin-bottom:clamp(6px,1.5vw,10px)}
+  .check-btn{padding:clamp(8px,2vw,12px)clamp(16px,3.5vw,24px);font-size:clamp(calc(.75rem * var(--text-fit)), calc(2.5vw * var(--text-fit)), calc(.85rem * var(--text-fit)))}
+  .restart-btn{padding:clamp(8px,2.5vw,14px)clamp(20px,5vw,32px);font-size:clamp(calc(.75rem * var(--text-fit)), calc(2.8vw * var(--text-fit)), calc(.9rem * var(--text-fit)))}
+  .cards-pool{gap:clamp(4px,1vw,8px)}
+  .sentence-card{padding:clamp(6px,1.5vw,10px)clamp(8px,2vw,14px)}
+  .short-blank{gap:clamp(4px,1vw,8px)}
+}
+</style>
+</head>
+<body>
+
+<div class="deck">
+  <div class="slide-container" id="slideContainer">
+
+    <!-- ==================== SLIDE 1: TITLE ==================== -->
+    <div class="slide title-slide active" data-slide="1">
+      <div class="title-accent"></div>
+      <h1>PEPERIKSAAN PERTENGAHAN TAHUN 2026</h1>
+      <p class="subtitle">BAHASA INGGERIS (KERTAS 1) TINGKATAN DUA<br>SMK METHODIST, TANJUNG MALIM</p>
+      <div class="divider"></div>
+      <div class="parts-wrapper">
+        <ul class="parts-list">
+          <li>Part 1 &mdash; Multiple Choice (Q1&ndash;8)</li>
+          <li>Part 2 &mdash; Error Correction (Q9&ndash;16)</li>
+          <li>Part 3 &mdash; Information Transfer (Q17&ndash;24)</li>
+          <li>Part 4 &mdash; Reading Comprehension (Q25&ndash;34)</li>
+          <li>Part 5 &mdash; Gapped Text (Q35&ndash;40)</li>
+        </ul>
+      </div>
+      <p class="click-hint"><span class="arrow">&#8594;</span> Click anywhere to begin</p>
+      <div class="title-footer">&copy; 2026 Mr. A</div>
+    </div>
+
+    <!-- ==================== SLIDE 2: PART 1 Q1 + Q2 ==================== -->
+    <div class="slide" data-slide="2">
+      <div class="slide-header">
+        <span class="part-label">Part 1 &bull; Questions 1 &amp; 2</span>
+        <span class="slide-num">1&ndash;2 / 8</span>
+      </div>
+      <div class="slide-body two-col">
+        <div class="col">
+          <div class="qa-card">
+            <div class="q-num">1.</div>
+            <div class="q-passage">
+              <p><strong>Delailah Travel &amp; Tours</strong></p>
+              <p>Have you ever swum with hundreds of fish around you or taken selfies with turtles? Get your unforgettable experience on some of the beautiful islands in Terengganu. Contact us at 08-71300459 for more information.</p>
+            </div>
+            <div class="question-text">Delailah Travel &amp; Tours offers</div>
+            <div class="options" data-correct="C">
+              <div class="option" data-value="A"><span class="letter">A</span> a chance to feed the turtles.</div>
+              <div class="option" data-value="B"><span class="letter">B</span> further details on their website.</div>
+              <div class="option" data-value="C"><span class="letter">C</span> great memories of water activities.</div>
+            </div>
+            <button class="check-btn" style="display:none">Check</button>
+            <div class="feedback"></div>
+          </div>
+        </div>
+        <div class="col">
+          <div class="qa-card">
+            <div class="q-num">2.</div>
+            <div class="q-passage">
+              <p><strong>Favourite Activities Among Form 2 Students</strong></p>
+              <table class="data-table">
+                <tr><th>Activity</th><th>Percentage</th></tr>
+                <tr><td>Shopping</td><td>45%</td></tr>
+                <tr><td>Reading</td><td>35%</td></tr>
+                <tr><td>Drawing</td><td>15%</td></tr>
+                <tr><td>Collecting Stamps</td><td>10%</td></tr>
+              </table>
+            </div>
+            <div class="question-text">Most Form 2 students of SMK Pulau Tinggi do not like</div>
+            <div class="options" data-correct="C">
+              <div class="option" data-value="A"><span class="letter">A</span> drawing.</div>
+              <div class="option" data-value="B"><span class="letter">B</span> reading.</div>
+              <div class="option" data-value="C"><span class="letter">C</span> collecting stamps.</div>
+            </div>
+            <button class="check-btn" style="display:none">Check</button>
+            <div class="feedback"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== SLIDE 3: PART 1 Q3 + Q4 ==================== -->
+    <div class="slide" data-slide="3">
+      <div class="slide-header">
+        <span class="part-label">Part 1 &bull; Questions 3 &amp; 4</span>
+        <span class="slide-num">3&ndash;4 / 8</span>
+      </div>
+      <div class="slide-body two-col">
+        <div class="col">
+          <div class="qa-card">
+            <div class="q-num">3.</div>
+            <div class="q-passage">
+              <p>Health screen and blood sugar test for RM5 each only! Kenari Hospital is carrying out both tests as arranged below:</p>
+              <p><strong>Date:</strong> 31st December<br><strong>Time:</strong> 8.00 am to 11.00 am<br><strong>Place:</strong> Pharmacy Lobby, Block B</p>
+              <p>Those who are interested must fast for at least 10 hours.</p>
+            </div>
+            <div class="question-text">The advertisement tells us</div>
+            <div class="options" data-correct="B">
+              <div class="option" data-value="A"><span class="letter">A</span> not to eat or drink anything from 8.00 a.m. to 10 a.m.</div>
+              <div class="option" data-value="B"><span class="letter">B</span> to fast before taking the tests.</div>
+              <div class="option" data-value="C"><span class="letter">C</span> to pay RM5 for both tests.</div>
+            </div>
+            <button class="check-btn" style="display:none">Check</button>
+            <div class="feedback"></div>
+          </div>
+        </div>
+        <div class="col">
+          <div class="qa-card">
+            <div class="q-num">4.</div>
+            <div class="q-passage">
+              <p><strong>Michelle,</strong></p>
+              <p>I'm going out to take your brother, Zack at school. The school called because he is not well. Please take out the fish from the fridge so that I can cook some porridge for him.</p>
+              <p><strong>Mother</strong></p>
+            </div>
+            <div class="question-text">Mother wants Michelle to</div>
+            <div class="options" data-correct="B">
+              <div class="option" data-value="A"><span class="letter">A</span> take Zack from school.</div>
+              <div class="option" data-value="B"><span class="letter">B</span> take the fish out of the fridge.</div>
+              <div class="option" data-value="C"><span class="letter">C</span> make some porridge for Zack.</div>
+            </div>
+            <button class="check-btn" style="display:none">Check</button>
+            <div class="feedback"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== SLIDE 4: PART 1 Q5 + Q6 ==================== -->
+    <div class="slide" data-slide="4">
+      <div class="slide-header">
+        <span class="part-label">Part 1 &bull; Questions 5 &amp; 6</span>
+        <span class="slide-num">5&ndash;6 / 8</span>
+      </div>
+      <div class="slide-body two-col">
+        <div class="col">
+          <div class="qa-card">
+            <div class="q-num">5.</div>
+            <div class="q-passage">
+              <p><strong>To:</strong> sunita@email.com<br><strong>From:</strong> atiyah@email.com<br><strong>Subject:</strong> How to Save Money</p>
+              <p>Hi Sunita, I want to get a new school bag. However, I do not want to ask my parents for money to buy it. I was thinking of getting extra pocket money from washing my neighbour's car or walking pets. Can you share with me how you save your money?</p>
+              <p><strong>Atiyah</strong></p>
+            </div>
+            <div class="question-text">Atiyah writes to Sunita to</div>
+            <div class="options" data-correct="C">
+              <div class="option" data-value="A"><span class="letter">A</span> offer her advice on how to save money.</div>
+              <div class="option" data-value="B"><span class="letter">B</span> give her advice on which school bag to buy.</div>
+              <div class="option" data-value="C"><span class="letter">C</span> ask for her advice on getting extra money.</div>
+            </div>
+            <button class="check-btn" style="display:none">Check</button>
+            <div class="feedback"></div>
+          </div>
+        </div>
+        <div class="col">
+          <div class="qa-card">
+            <div class="q-num">6.</div>
+            <div class="q-passage">
+              <p><strong>Dear mother,</strong></p>
+              <p>Aunt Helena called just now. She wondered if you could give her a lift to Rasa Sayang Supermarket tomorrow after you pick me up from school. Please give her a ring as soon as you arrive home.</p>
+              <p><strong>John</strong></p>
+            </div>
+            <div class="question-text">John wrote the message to</div>
+            <div class="options" data-correct="A">
+              <div class="option" data-value="A"><span class="letter">A</span> remind mother to call Aunt Helena immediately.</div>
+              <div class="option" data-value="B"><span class="letter">B</span> inform mother about Aunt Helena's plan for tomorrow.</div>
+              <div class="option" data-value="C"><span class="letter">C</span> tell mother that Aunt Helena has to go to the supermarket.</div>
+            </div>
+            <button class="check-btn" style="display:none">Check</button>
+            <div class="feedback"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== SLIDE 5: PART 1 Q7 ==================== -->
+    <div class="slide" data-slide="5">
+      <div class="slide-header">
+        <span class="part-label">Part 1 &bull; Question 7</span>
+        <span class="slide-num">7 / 8</span>
+      </div>
+      <div class="slide-body two-col">
+        <div class="col">
+          <div class="qa-card">
+            <div class="q-num">7.</div>
+            <div class="q-passage">
+              <p><strong>sunil_loves_badminton</strong></p>
+              <p>Hi I'm Sunil, a badminton player and this is what I do from Monday till Saturday:</p>
+              <table class="data-table">
+                <tr><th>Time</th><th>Activity</th></tr>
+                <tr><td>6.30&ndash;7.30am</td><td>Breakfast</td></tr>
+                <tr><td>7.30&ndash;9.30am</td><td>Practice</td></tr>
+                <tr><td>9.30&ndash;1.00pm</td><td>Class</td></tr>
+                <tr><td>1.00&ndash;2.00pm</td><td>Lunch</td></tr>
+                <tr><td>2.00&ndash;6.00pm</td><td>Practice</td></tr>
+                <tr><td>6.00&ndash;7.30pm</td><td>Rest</td></tr>
+                <tr><td>7.30&ndash;8.30pm</td><td>Dinner</td></tr>
+                <tr><td>8.30&ndash;10.00pm</td><td>Class</td></tr>
+                <tr><td>10.00&ndash;10.30pm</td><td>Supper</td></tr>
+              </table>
+            </div>
+            <div class="question-text">Sunil's plan shows that he</div>
+          </div>
+        </div>
+        <div class="col">
+          <div class="qa-card">
+            <div class="options" data-correct="A" style="margin-top:0">
+              <div class="option" data-value="A"><span class="letter">A</span> has lessons twice a day.</div>
+              <div class="option" data-value="B"><span class="letter">B</span> follows this plan 5 times a week.</div>
+              <div class="option" data-value="C"><span class="letter">C</span> plays badminton even after dinner.</div>
+            </div>
+            <button class="check-btn" style="display:none">Check</button>
+            <div class="feedback"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== SLIDE 6: PART 1 Q8 ==================== -->
+    <div class="slide" data-slide="6">
+      <div class="slide-header">
+        <span class="part-label">Part 1 &bull; Question 8</span>
+        <span class="slide-num">8 / 8</span>
+      </div>
+      <div class="slide-body">
+        <div class="qa-card" style="flex:1;display:flex;flex-direction:column;overflow:hidden">
+          <div class="q-num">8.</div>
+          <div class="q-passage">
+            <p><strong>Mum:</strong> Hana, I'm using our family recipe to make a butter cake. But, I'm not sure about something. I just stirred the butter and sugar. So, what should I do with the eggs now? Use only the egg whites?</p>
+            <p><strong>Hana:</strong> Hana, use them whole. Break the eggs into the bowl, one by one.</p>
+          </div>
+          <div class="question-text">Next, Hana needs to</div>
+          <div class="options" data-correct="C">
+            <div class="option" data-value="A"><span class="letter">A</span> ask her mum to bake the cake.</div>
+            <div class="option" data-value="B"><span class="letter">B</span> mix all the ingredients.</div>
+            <div class="option" data-value="C"><span class="letter">C</span> add an egg at a time.</div>
+          </div>
+          <button class="check-btn" style="display:none">Check</button>
+          <div class="feedback"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== SLIDE 7: PART 1 ANSWER KEY ==================== -->
+    <div class="slide" data-slide="7">
+      <div class="slide-header">
+        <span class="part-label">Part 1 &mdash; Answer Key</span>
+        <span class="slide-num">Answers</span>
+      </div>
+      <div class="slide-body">
+        <button class="reveal-all-btn" onclick="revealAllAnswers(this)">Reveal All Answers</button>
+        <table class="answer-table" data-answers='{"1":"C","2":"C","3":"B","4":"B","5":"C","6":"A","7":"A","8":"C"}'>
+          <tr><td class="answer-item"><span class="q-label">Q1</span><span class="q-answer hidden" data-answer="C">C</span></td><td class="answer-item"><span class="q-label">Q2</span><span class="q-answer hidden" data-answer="C">C</span></td><td class="answer-item"><span class="q-label">Q3</span><span class="q-answer hidden" data-answer="B">B</span></td><td class="answer-item"><span class="q-label">Q4</span><span class="q-answer hidden" data-answer="B">B</span></td></tr>
+          <tr><td class="answer-item"><span class="q-label">Q5</span><span class="q-answer hidden" data-answer="C">C</span></td><td class="answer-item"><span class="q-label">Q6</span><span class="q-answer hidden" data-answer="A">A</span></td><td class="answer-item"><span class="q-label">Q7</span><span class="q-answer hidden" data-answer="A">A</span></td><td class="answer-item"><span class="q-label">Q8</span><span class="q-answer hidden" data-answer="C">C</span></td></tr>
+        </table>
+      </div>
+    </div>
+
+    <!-- ==================== SLIDE 8: PART 2 PASSAGE ==================== -->
+    <div class="slide" data-slide="8">
+      <div class="slide-header">
+        <span class="part-label">Part 2 &bull; Questions 9 to 16</span>
+        <span class="slide-num">Error Correction</span>
+      </div>
+      <div class="slide-body part2-body">
+        <div class="content-wrap">
+          <div class="instructions">Read the text below and correct the underlined errors. <strong>Click each underlined word</strong>, then pick the correct answer from the options.</div>
+          <div class="passage-text" style="flex:1;min-height:0">
+            <p><strong>Getting Enough Sleep</strong></p>
+            <p>Sleep is more important than you (0) <strong>thinking</strong>. It allows the body to rest in order to prepare it for the next day (9) <span class="error-word" data-q="9" data-correct="but" data-options="for,and,nor,but,or,yet,so" data-explain="Shows contrast between the importance of sleep and children not getting enough">and</span> many children these days don't get enough sleep. Not every (10) <span class="error-word" data-q="10" data-correct="child" data-options="child,kid,kids,student" data-explain="'Every' is always followed by a singular noun">children</span> is the same. Some need more sleep than others. Children aged five to twelve need between nine and twelve hours of sleep every night.</p>
+            <p>Without enough sleep, they would feel tired and their body may not (11) <span class="error-word" data-q="11" data-correct="grow" data-options="grow,grows,growing,grown" data-explain="Modal verb 'may' must be followed by the base form of a verb">grew</span> well. Here are some ways for children to sleep well. One of them (12) <span class="error-word" data-q="12" data-correct="is" data-options="is,are,am,were" data-explain="Present tense 'is' is needed for a general fact or advice">was</span> to go to bed and wake up at the same time every day. This helps their body to get used to it. Another way is to not do exercises just before (13) <span class="error-word" data-q="13" data-correct="going" data-options="going,goes,gone,went" data-explain="A preposition such as 'before' is followed by a gerund (-ing form)">go</span> to bed. Exercise should be done earlier in the day to (14) <span class="error-word" data-q="14" data-correct="help" data-options="help,helps,helping,helpful" data-explain="The infinitive marker 'to' is followed by the base form of a verb">helped</span> sleep better.</p>
+            <p>Children should use the bed only for sleeping &mdash; not for doing homework, reading, playing games or talking (15) <span class="error-word" data-q="15" data-correct="on" data-options="on,in,at,by" data-explain="The correct collocation is 'talk on the phone'">with</span> the phone. Last but not least, children should stop having worries that are keeping (16) <span class="error-word" data-q="16" data-correct="them" data-options="them,him,her,it" data-explain="The pronoun must agree with 'children' (third person plural)">us</span> from sleeping. In short, getting enough sleep is very important for their health.</p>
+            <p style="margin-top:clamp(5px,.55vw,9px);color:#64748b;font-style:italic"><strong>Example:</strong> 0. think</p>
+          </div>
+        </div>
+        <div class="side-panel">
+          <div class="ex-content"><span style="color:#94a3b8">Click an underlined word, then pick the correct answer.</span></div>
+        </div>
+      </div>
+    </div>
+
+
+    <!-- ==================== SLIDE 10: PART 2 ANSWER KEY ==================== -->
+    <div class="slide" data-slide="9">
+      <div class="slide-header">
+        <span class="part-label">Part 2 &mdash; Answer Key</span>
+        <span class="slide-num">Answers</span>
+      </div>
+      <div class="slide-body">
+        <button class="reveal-all-btn" onclick="revealAllAnswers(this)">Reveal All Answers</button>
+        <table class="answer-table word-keys" data-answers='{"9":"but","10":"child","11":"grow","12":"is","13":"going","14":"help","15":"on","16":"them"}'>
+          <tr><td class="answer-item"><span class="q-label">Q9</span><span class="q-answer hidden" data-answer="but">but</span></td><td class="answer-item"><span class="q-label">Q10</span><span class="q-answer hidden" data-answer="child">child</span></td><td class="answer-item"><span class="q-label">Q11</span><span class="q-answer hidden" data-answer="grow">grow</span></td><td class="answer-item"><span class="q-label">Q12</span><span class="q-answer hidden" data-answer="is">is</span></td></tr>
+          <tr><td class="answer-item"><span class="q-label">Q13</span><span class="q-answer hidden" data-answer="going">going</span></td><td class="answer-item"><span class="q-label">Q14</span><span class="q-answer hidden" data-answer="help">help</span></td><td class="answer-item"><span class="q-label">Q15</span><span class="q-answer hidden" data-answer="on">on</span></td><td class="answer-item"><span class="q-label">Q16</span><span class="q-answer hidden" data-answer="them">them</span></td></tr>
+        </table>
+      </div>
+    </div>
+
+    <!-- ==================== SLIDE 11: PART 3 PASSAGE (1/2) ==================== -->
+    <div class="slide" data-slide="10">
+      <div class="slide-header">
+        <span class="part-label">Part 3 &bull; Questions 17 to 24</span>
+        <span class="slide-num">Reading Passage &mdash; Page 1</span>
+      </div>
+      <div class="slide-body">
+        <div class="instructions">Read the text below.</div>
+        <div class="passage-text">
+          <p><strong>Internet Best Practices</strong></p>
+          <p>The Internet is fun and useful, but can also be dangerous, no matter how safe you feel while using it. Your email addresses, phone numbers, and health records are all over the web. Bank Negara recommends internet best practices to keep your details safe.</p>
+          <p>First, use a unique password when creating your account. Make sure to include a mix of numbers, and letters, both uppercase and lowercase. It is harder to remember, but it will keep your information much safer.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== SLIDE 12: PART 3 PASSAGE (2/2) ==================== -->
+    <div class="slide" data-slide="11">
+      <div class="slide-header">
+        <span class="part-label">Part 3 &bull; Questions 17 to 24</span>
+        <span class="slide-num">Reading Passage &mdash; Page 2</span>
+      </div>
+      <div class="slide-body">
+        <div class="instructions">Continue reading.</div>
+        <div class="passage-text">
+          <p>In addition, always sign out once you are finished. Some sites hold important information, like your bank account or credit card number. Your details could get stolen, and you will be in trouble.</p>
+          <p>If your personal details are stolen, you should lodge a report at Bank Negara. You can call 0326988044 or email to bnktelelink@bnk.gov.my from Monday to Friday.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== SLIDE 13: PART 3 TABLE ==================== -->
+    <div class="slide" data-slide="12">
+      <div class="slide-header">
+        <span class="part-label">Part 3 &bull; Questions 17 to 24</span>
+        <span class="slide-num">Table Completion</span>
+      </div>
+      <div class="slide-body">
+        <div class="instructions">Complete the table. <strong>Click each blank to reveal the answer.</strong></div>
+        <div style="flex:1;display:flex;align-items:center">
+          <table class="table-fill">
+            <tr><th style="width:38%">Category</th><th style="width:62%">Details</th></tr>
+            <tr><td>Personal Information that can be found online</td><td><span class="blank-cell" data-answer="email addresses" onclick="fillBlank(this)">email addresses</span></td></tr>
+            <tr><td></td><td><span class="blank-cell" data-answer="phone numbers" onclick="fillBlank(this)">phone numbers</span></td></tr>
+            <tr><td>Suggested by</td><td><span class="blank-cell" data-answer="Bank Negara" onclick="fillBlank(this)">Bank Negara</span></td></tr>
+            <tr><td>Methods to stay safe online</td><td><span class="blank-cell" data-answer="use unique password" onclick="fillBlank(this)">use unique password</span></td></tr>
+            <tr><td></td><td><span class="blank-cell" data-answer="mix numbers and letters" onclick="fillBlank(this)">mix numbers and letters</span></td></tr>
+            <tr><td></td><td>always sign out</td></tr>
+            <tr><td>Ways to make a complaint</td><td><span class="blank-cell" data-answer="lodge a report" onclick="fillBlank(this)">lodge a report</span></td></tr>
+            <tr><td></td><td><span class="blank-cell" data-answer="call or email" onclick="fillBlank(this)">call or email</span></td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== SLIDE 14: PART 3 ANSWER KEY ==================== -->
+    <div class="slide" data-slide="13">
+      <div class="slide-header">
+        <span class="part-label">Part 3 &mdash; Answer Key</span>
+        <span class="slide-num">Answers</span>
+      </div>
+      <div class="slide-body">
+        <button class="reveal-all-btn" onclick="revealAllAnswers(this)">Reveal All Answers</button>
+        <table class="answer-table word-keys" data-answers='{"17":"email addresses","18":"phone numbers","19":"[BONUS]","20":"Bank Negara","21":"use unique password","22":"mix numbers and letters","23":"lodge a report","24":"call or email"}'>
+          <tr><td class="answer-item"><span class="q-label">Q17</span><span class="q-answer hidden" data-answer="email addresses">email addresses</span></td><td class="answer-item"><span class="q-label">Q18</span><span class="q-answer hidden" data-answer="phone numbers">phone numbers</span></td><td class="answer-item"><span class="q-label">Q19</span><span class="q-answer hidden" data-answer="[BONUS]">[BONUS]</span></td><td class="answer-item"><span class="q-label">Q20</span><span class="q-answer hidden" data-answer="Bank Negara">Bank Negara</span></td></tr>
+          <tr><td class="answer-item"><span class="q-label">Q21</span><span class="q-answer hidden" data-answer="use unique password">use unique password</span></td><td class="answer-item"><span class="q-label">Q22</span><span class="q-answer hidden" data-answer="mix numbers and letters">mix numbers and letters</span></td><td class="answer-item"><span class="q-label">Q23</span><span class="q-answer hidden" data-answer="lodge a report">lodge a report</span></td><td class="answer-item"><span class="q-label">Q24</span><span class="q-answer hidden" data-answer="call or email">call or email</span></td></tr>
+        </table>
+      </div>
+    </div>
+
+    <!-- ==================== SLIDE 15: PART 4 PASSAGE (combined) ==================== -->
+    <div class="slide" data-slide="14">
+      <div class="slide-header">
+        <span class="part-label">Part 4 &bull; Questions 25 to 34</span>
+        <span class="slide-num">Reading Passage</span>
+      </div>
+      <div class="slide-body">
+        <div class="instructions">Read the text below.</div>
+        <div class="passage-text">
+          <p><strong>A Good Habit to Have in Life</strong></p>
+          <p>My grandmother would always keep her money in a cookie tin and remind us about the importance of saving money. Every time, my siblings and I just nodded our heads and never listened to her advice. In fact, how I wished I could pick up this good habit at a younger age.</p>
+          <p>I only started saving money during my teenage years. I was 14 years old back then. I collected my coins and put them in a small accessory box. It took me months to save up for a new bicycle.</p>
+          <p>When I was 17, I entered a writing contest and got the first prize of RM500. Then, I planned to open a savings account as I wouldn't want to spend it on electronic items. Last week, my mother took me to a few banks. Initially, Junbank seemed to be a better choice. I thought it would be more convenient since it was the nearest to our house. I realised I could go online banking if I wanted to.</p>
+          <p>My mother then asked me to consider Koibank, which offered the highest rate of interest in town. It did not take me long to make the best decision of my life. I definitely chose the latter. I wanted a better return. So far, I have RM1500 in my account. I usually spend on workbooks for my revisions. I hope to save more money and use it for my college fees later on.</p>
+          <p>Saving is essential in one's life. It is never too late to start saving money!</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== SLIDE 16: PART 4 Q25-34 ==================== -->
+    <div class="slide" data-slide="15">
+      <div class="slide-header">
+        <span class="part-label">Part 4 &bull; Questions 25 to 34</span>
+        <span class="slide-num">Questions</span>
+      </div>
+      <div class="slide-body">
+        <div class="instructions" style="margin-bottom:clamp(4px,.4vw,8px)">Questions 25 to 32: Write <strong>no more than 5 words and/or a number</strong>. <strong>Click each blank to reveal.</strong></div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:clamp(4px,.4vw,8px)">
+          <div class="short-blank"><span class="sb-label">25.</span><span class="sb-stem">The writer was taught by </span><span class="sb-cell" data-answer="grandmother" onclick="fillShort(this)">grandmother</span></div>
+          <div class="short-blank"><span class="sb-label">26.</span><span class="sb-stem">At first, he kept his money in a </span><span class="sb-cell" data-answer="small accessory box" onclick="fillShort(this)">small accessory box</span></div>
+          <div class="short-blank"><span class="sb-label">27.</span><span class="sb-stem">He bought a </span><span class="sb-cell" data-answer="new bicycle" onclick="fillShort(this)">new bicycle</span></div>
+          <div class="short-blank"><span class="sb-label">28.</span><span class="sb-stem">He won money when he joined a </span><span class="sb-cell" data-answer="writing contest" onclick="fillShort(this)">writing contest</span></div>
+          <div class="short-blank"><span class="sb-label">29.</span><span class="sb-stem">He wanted to avoid buying </span><span class="sb-cell" data-answer="electronic items" onclick="fillShort(this)">electronic items</span></div>
+          <div class="short-blank"><span class="sb-label">30.</span><span class="sb-stem">He went to </span><span class="sb-cell" data-answer="Koibank" onclick="fillShort(this)">Koibank</span></div>
+          <div class="short-blank"><span class="sb-label">31.</span><span class="sb-stem">The writer saved up to </span><span class="sb-cell" data-answer="RM1500" onclick="fillShort(this)">RM1500</span></div>
+          <div class="short-blank"><span class="sb-label">32.</span><span class="sb-stem">He planned to pay for his </span><span class="sb-cell" data-answer="college fees" onclick="fillShort(this)">college fees</span></div>
+        </div>
+        <div class="instructions" style="margin-top:clamp(8px,.8vw,14px);margin-bottom:clamp(4px,.4vw,8px)">Questions 33 &amp; 34: Find a word from the text that matches each meaning.</div>
+        <table class="word-table" style="width:60%;margin:0 auto">
+          <tr><th style="width:50%">Meaning</th><th style="width:50%">Word</th></tr>
+          <tr><td>33. certainly</td><td><span class="blank-cell" data-answer="definitely" onclick="fillBlank(this)">definitely</span></td></tr>
+          <tr><td>34. necessary</td><td><span class="blank-cell" data-answer="essential" onclick="fillBlank(this)">essential</span></td></tr>
+        </table>
+      </div>
+    </div>
+
+    <!-- ==================== SLIDE 16: PART 4 ANSWER KEY ==================== -->
+    <div class="slide" data-slide="16">
+      <div class="slide-header">
+        <span class="part-label">Part 4 &mdash; Answer Key</span>
+        <span class="slide-num">Answers</span>
+      </div>
+      <div class="slide-body">
+        <button class="reveal-all-btn" onclick="revealAllAnswers(this)">Reveal All Answers</button>
+        <table class="answer-table word-keys" data-answers='{"25":"grandmother","26":"small accessory box","27":"new bicycle","28":"writing contest","29":"electronic items","30":"Koibank","31":"RM1500","32":"college fees","33":"definitely","34":"essential"}'>
+          <tr><td class="answer-item"><span class="q-label">Q25</span><span class="q-answer hidden" data-answer="grandmother">grandmother</span></td><td class="answer-item"><span class="q-label">Q26</span><span class="q-answer hidden" data-answer="small accessory box">small accessory box</span></td><td class="answer-item"><span class="q-label">Q27</span><span class="q-answer hidden" data-answer="new bicycle">new bicycle</span></td><td class="answer-item"><span class="q-label">Q28</span><span class="q-answer hidden" data-answer="writing contest">writing contest</span></td><td class="answer-item"><span class="q-label">Q29</span><span class="q-answer hidden" data-answer="electronic items">electronic items</span></td></tr>
+          <tr><td class="answer-item"><span class="q-label">Q30</span><span class="q-answer hidden" data-answer="Koibank">Koibank</span></td><td class="answer-item"><span class="q-label">Q31</span><span class="q-answer hidden" data-answer="RM1500">RM1500</span></td><td class="answer-item"><span class="q-label">Q32</span><span class="q-answer hidden" data-answer="college fees">college fees</span></td><td class="answer-item"><span class="q-label">Q33</span><span class="q-answer hidden" data-answer="definitely">definitely</span></td><td class="answer-item"><span class="q-label">Q34</span><span class="q-answer hidden" data-answer="essential">essential</span></td></tr>
+        </table>
+      </div>
+    </div>
+
+    <!-- ==================== SLIDE 17: PART 5 PASSAGE (1/2) + CARDS ==================== -->
+    <div class="slide" data-slide="17">
+      <div class="slide-header">
+        <span class="part-label">Part 5 &bull; Questions 35 to 40</span>
+        <span class="slide-num">Gapped Text &mdash; Page 1</span>
+      </div>
+      <div class="slide-body" style="overflow:hidden">
+        <div class="instructions">Read the passage. <strong>Click a sentence card</strong> to place it into the next empty gap. Click a filled gap to return its card.</div>
+        <div class="gap-passage" id="gapPassage35a">
+          <p><strong>Public Speaking Skills for Teens</strong></p>
+          <p>Public speaking is a skill that you must learn as it will give you an advantage in the future. Public speaking is a lot more than just talking, though. For many of you, it is not a skill that you are born with. But, that doesn't mean that you can't be a successful public speaker. <span class="gap-slot" data-gap="35" data-expected="C" onclick="handleGapClick(this)">[35]</span>.</p>
+          <p>Firstly, no matter how anxious you are, remember that your audience is just other people. <span class="gap-slot" data-gap="36" data-expected="A" onclick="handleGapClick(this)">[36]</span>. Your fear comes from being scared that you will make a fool of yourself. You are also uncomfortable as the centre of attention.</p>
+          <p>Let's talk about preparation. <span class="gap-slot" data-gap="37" data-expected="D" onclick="handleGapClick(this)">[37]</span>. Practice saying your presentation out aloud. It's great to make notes, and you can use them when the time comes, but they should be more of a guide than a script.</p>
+        </div>
+        <div class="cards-pool" id="cardsPool35a">
+          <div class="sentence-card" data-card="A" onclick="handleCardClick(this)"><span class="card-label" style="background:#2563eb">A</span> Usually, those people also get nervous when speaking in public.</div>
+          <div class="sentence-card" data-card="B" onclick="handleCardClick(this)"><span class="card-label" style="background:#16a34a">B</span> Reading too much from the slides will bore your listeners.</div>
+          <div class="sentence-card" data-card="C" onclick="handleCardClick(this)"><span class="card-label" style="background:#9333ea">C</span> You can train yourself to be a great speaker.</div>
+          <div class="sentence-card" data-card="D" onclick="handleCardClick(this)"><span class="card-label" style="background:#d97706">D</span> Every great speaker will tell you that practice is the key to success.</div>
+          <div class="sentence-card" data-card="E" onclick="handleCardClick(this)"><span class="card-label" style="background:#dc2626">E</span> However, don't add too many unnecessary words into your slides.</div>
+          <div class="sentence-card" data-card="F" onclick="handleCardClick(this)"><span class="card-label" style="background:#0891b2">F</span> Make eye contact with your audience and ask them questions.</div>
+          <div class="sentence-card" data-card="G" onclick="handleCardClick(this)"><span class="card-label" style="background:#db2777">G</span> This will help you create a message that speaks to the audience.</div>
+          <div class="sentence-card" data-card="H" onclick="handleCardClick(this)"><span class="card-label" style="background:#65a30d">H</span> Pronounce clearly and make sure you use words that are clearly understood.</div>
+        </div>
+        <div style="display:flex;gap:clamp(8px,.8vw,14px);align-items:center;flex-shrink:0;justify-content:center;padding-top:clamp(4px,.4vw,8px)">
+          <button class="check-btn" onclick="checkGaps()">Check Answers</button>
+          <div class="feedback" id="feedback35a"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== SLIDE 18: PART 5 PASSAGE (2/2) + CARDS ==================== -->
+    <div class="slide" data-slide="18">
+      <div class="slide-header">
+        <span class="part-label">Part 5 &bull; Questions 35 to 40</span>
+        <span class="slide-num">Gapped Text &mdash; Page 2</span>
+      </div>
+      <div class="slide-body" style="overflow:hidden">
+        <div class="instructions">Continue reading. Click sentence cards to fill the remaining gaps.</div>
+        <div class="gap-passage" id="gapPassage35b">
+          <p>When you are speaking, the way you carry yourself is important. <span class="gap-slot" data-gap="38" data-expected="G" onclick="handleGapClick(this)">[38]</span>. Moving your hands and body a little when you speak helps keep your audience's attention.</p>
+          <p><span class="gap-slot" data-gap="39" data-expected="H" onclick="handleGapClick(this)">[39]</span>. Ask someone you trust to listen and give their honest opinion on your presentation. Don't rely on words such as "like" and "um." It's also a good idea to video yourself practising and count the times you use these words, so that you can avoid them when you present.</p>
+          <p>Finally, remember to keep the content simple and straight to the point. Using a visual aid like PowerPoint can help make your presentation more interesting. <span class="gap-slot" data-gap="40" data-expected="E" onclick="handleGapClick(this)">[40]</span>. Your listeners will be distracted by that.</p>
+          <p>Public speaking is an important skill. You will use this skill in job interviews, when presenting your schoolwork, trying out for drama or sports, or even just meeting new people.</p>
+        </div>
+        <div class="cards-pool" id="cardsPool35b">
+          <div class="sentence-card" data-card="A" onclick="handleCardClick(this)"><span class="card-label" style="background:#2563eb">A</span> Usually, those people also get nervous when speaking in public.</div>
+          <div class="sentence-card" data-card="B" onclick="handleCardClick(this)"><span class="card-label" style="background:#16a34a">B</span> Reading too much from the slides will bore your listeners.</div>
+          <div class="sentence-card" data-card="C" onclick="handleCardClick(this)"><span class="card-label" style="background:#9333ea">C</span> You can train yourself to be a great speaker.</div>
+          <div class="sentence-card" data-card="D" onclick="handleCardClick(this)"><span class="card-label" style="background:#d97706">D</span> Every great speaker will tell you that practice is the key to success.</div>
+          <div class="sentence-card" data-card="E" onclick="handleCardClick(this)"><span class="card-label" style="background:#dc2626">E</span> However, don't add too many unnecessary words into your slides.</div>
+          <div class="sentence-card" data-card="F" onclick="handleCardClick(this)"><span class="card-label" style="background:#0891b2">F</span> Make eye contact with your audience and ask them questions.</div>
+          <div class="sentence-card" data-card="G" onclick="handleCardClick(this)"><span class="card-label" style="background:#db2777">G</span> This will help you create a message that speaks to the audience.</div>
+          <div class="sentence-card" data-card="H" onclick="handleCardClick(this)"><span class="card-label" style="background:#65a30d">H</span> Pronounce clearly and make sure you use words that are clearly understood.</div>
+        </div>
+        <div style="display:flex;gap:clamp(8px,.8vw,14px);align-items:center;flex-shrink:0;justify-content:center;padding-top:clamp(4px,.4vw,8px)">
+          <button class="check-btn" onclick="checkGaps()">Check Answers</button>
+          <div class="feedback" id="feedback35b"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== SLIDE 19: PART 5 ANSWER KEY ==================== -->
+    <div class="slide" data-slide="19">
+      <div class="slide-header">
+        <span class="part-label">Part 5 &mdash; Answer Key</span>
+        <span class="slide-num">Answers</span>
+      </div>
+      <div class="slide-body">
+        <div class="instructions">Here is the completed passage with the correct sentences filled in.</div>
+        <div class="passage-answers">
+          <p><strong>Public Speaking Skills for Teens</strong></p>
+          <p>Public speaking is a skill that you must learn as it will give you an advantage in the future. Public speaking is a lot more than just talking, though. For many of you, it is not a skill that you are born with. But, that doesn't mean that you can't be a successful public speaker. <span class="ans-gap">C &mdash; You can train yourself to be a great speaker.</span></p>
+          <p>Firstly, no matter how anxious you are, remember that your audience is just other people. <span class="ans-gap">A &mdash; Usually, those people also get nervous when speaking in public.</span> Your fear comes from being scared that you will make a fool of yourself. You are also uncomfortable as the centre of attention.</p>
+          <p>Let's talk about preparation. <span class="ans-gap">D &mdash; Every great speaker will tell you that practice is the key to success.</span> Practice saying your presentation out aloud. It's great to make notes, and you can use them when the time comes, but they should be more of a guide than a script.</p>
+          <p>When you are speaking, the way you carry yourself is important. <span class="ans-gap">G &mdash; This will help you create a message that speaks to the audience.</span> Moving your hands and body a little when you speak helps keep your audience's attention.</p>
+          <p><span class="ans-gap">H &mdash; Pronounce clearly and make sure you use words that are clearly understood.</span> Ask someone you trust to listen and give their honest opinion on your presentation. Don't rely on words such as "like" and "um." It's also a good idea to video yourself practising and count the times you use these words, so that you can avoid them when you present.</p>
+          <p>Finally, remember to keep the content simple and straight to the point. Using a visual aid like PowerPoint can help make your presentation more interesting. <span class="ans-gap">E &mdash; However, don't add too many unnecessary words into your slides.</span> Your listeners will be distracted by that.</p>
+          <p>Public speaking is an important skill. You will use this skill in job interviews, when presenting your schoolwork, trying out for drama or sports, or even just meeting new people.</p>
+        </div>
+        <div style="text-align:center;margin-top:auto;padding-top:clamp(16px,2vw,32px)">
+          <button class="restart-btn" onclick="restartDeck()">&#8635; Restart Presentation</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== SLIDE 20: END SLIDE ==================== -->
+    <div class="slide title-slide" data-slide="20">
+      <h1 style="font-size:clamp(1.5rem,2.8vw,2.8rem)">Good Luck!</h1>
+      <p class="subtitle" style="margin-bottom:clamp(12px,1.5vw,24px)">You have completed the paper.</p>
+      <ul class="parts-list" style="font-size:clamp(.7rem,.9vw,1rem)">
+        <li>Masa: 1 Jam 15 Minit</li>
+        <li>Kod: 12/1</li>
+      </ul>
+      <div style="margin-top:clamp(24px,3.5vw,56px)">
+        <button class="restart-btn" onclick="restartDeck()">&#8635; Restart Presentation</button>
+      </div>
+    </div>
+
+    <!-- ==================== SLIDE 21: THANK YOU ==================== -->
+    <div class="slide title-slide" data-slide="21">
+      <div class="title-accent"></div>
+      <h1 style="font-size:clamp(1.8rem,3.5vw,3.5rem)">Thank You</h1>
+      <div class="divider"></div>
+      <p class="subtitle">PEPERIKSAAN PERTENGAHAN TAHUN 2026<br>BAHASA INGGERIS (KERTAS 1) TINGKATAN DUA</p>
+      <div style="margin-top:clamp(28px,4vw,64px)">
+        <button class="restart-btn" onclick="restartDeck()">&#8635; Restart Presentation</button>
+      </div>
+    </div>
+
+  </div><!-- /slide-container -->
+
+  <!-- Navigation -->
+  <div class="nav-bar">
+    <button class="nav-btn" id="prevBtn" onclick="navigate(-1)">&#9664; Prev</button>
+    <div class="dots" id="dots"></div>
+    <span class="slide-counter" id="slideCounter">1 / 21</span>
+    <span class="font-controls">
+      <button class="font-btn" id="fontMinus" onclick="adjustFont(-1)" title="Decrease font size">A&#8315;</button>
+      <button class="font-btn" id="fontPlus" onclick="adjustFont(1)" title="Increase font size">A&#8314;</button>
+    </span>
+    <button class="nav-btn" id="nextBtn" onclick="navigate(1)">Next &#9654;</button>
+  </div>
+</div>
+
+<script>
+let currentSlide = 0;
+const totalSlides = 21;
+
+function init() {
+  const dots = document.getElementById('dots');
+  const partColors = [
+    '#64748b', // 0  Title
+    '#3b82f6', // 1  Part 1 Q1-2
+    '#3b82f6', // 2  Part 1 Q3-4
+    '#3b82f6', // 3  Part 1 Q5-6
+    '#3b82f6', // 4  Part 1 Q7
+    '#3b82f6', // 5  Part 1 Q8
+    '#3b82f6', // 6  Part 1 Answer Key
+    '#22c55e', // 7  Part 2 Passage
+    '#22c55e', // 8  Part 2 Answer Key
+    '#a855f7', // 9  Part 3 Passage 1/2
+    '#a855f7', // 10 Part 3 Passage 2/2
+    '#a855f7', // 11 Part 3 Table
+    '#a855f7', // 12 Part 3 Answer Key
+    '#f97316', // 13 Part 4 Passage
+    '#f97316', // 14 Part 4 Questions
+    '#f97316', // 15 Part 4 Answer Key
+    '#ec4899', // 16 Part 5 Passage 1/2
+    '#ec4899', // 17 Part 5 Passage 2/2
+    '#ec4899', // 18 Part 5 Answer Key
+    '#94a3b8', // 19 End
+    '#94a3b8', // 20 Thank You
+  ];
+  for (let i = 0; i < totalSlides; i++) {
+    const dot = document.createElement('button');
+    dot.className = 'dot' + (i === 0 ? ' active' : '');
+    dot.style.setProperty('--dot-color', partColors[i]);
+    dot.onclick = () => goToSlide(i);
+    dots.appendChild(dot);
+  }
+  updateNav();
+  document.getElementById('slideContainer').addEventListener('click', (e) => {
+    if (currentSlide === 0 && e.target.tagName !== 'BUTTON' && !e.target.closest('.nav-bar')) {
+      goToSlide(1);
+    }
+  });
+}
+
+function updateNav() {
+  document.querySelectorAll('.slide').forEach((s, i) => {
+    s.classList.toggle('active', i === currentSlide);
+  });
+  document.querySelectorAll('.dot').forEach((d, i) => {
+    d.classList.toggle('active', i === currentSlide);
+  });
+  document.getElementById('slideCounter').textContent = (currentSlide + 1) + ' / ' + totalSlides;
+  document.getElementById('prevBtn').disabled = currentSlide === 0;
+  document.getElementById('nextBtn').disabled = currentSlide === totalSlides - 1;
+}
+
+function navigate(dir) {
+  const next = currentSlide + dir;
+  if (next < 0 || next >= totalSlides) return;
+  goToSlide(next);
+}
+
+function goToSlide(n) {
+  currentSlide = n;
+  updateNav();
+}
+
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === ' ') {
+    e.preventDefault();
+    navigate(1);
+  } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+    e.preventDefault();
+    navigate(-1);
+  } else if (e.key === 'Home') {
+    e.preventDefault();
+    goToSlide(0);
+  } else if (e.key === 'End') {
+    e.preventDefault();
+    goToSlide(totalSlides - 1);
+  }
+});
+
+(function(){
+  let sx = 0, sy = 0;
+  const container = document.getElementById('slideContainer');
+  container.addEventListener('touchstart', (e) => {
+    const t = e.changedTouches[0];
+    sx = t.screenX; sy = t.screenY;
+  }, {passive: true});
+  container.addEventListener('touchend', (e) => {
+    const t = e.changedTouches[0];
+    const dx = t.screenX - sx, dy = t.screenY - sy;
+    if (Math.abs(dx) > Math.abs(dy) && Math.abs(dx) > 40) {
+      navigate(dx < 0 ? 1 : -1);
+    }
+  }, {passive: true});
+})();
+
+// MCQ Interactivity
+document.querySelectorAll('.options').forEach(optionsEl => {
+  const opts = optionsEl.querySelectorAll('.option');
+  const correct = optionsEl.dataset.correct;
+  opts.forEach(opt => {
+    opt.addEventListener('click', function() {
+      if (this.classList.contains('disabled')) return;
+      if (optionsEl.dataset.checked === 'true') return;
+      opts.forEach(o => o.classList.remove('selected'));
+      this.classList.add('selected');
+      const checkBtn = optionsEl.parentElement.querySelector('.check-btn');
+      if (checkBtn) checkBtn.style.display = 'inline-block';
+    });
+  });
+  const checkBtn = optionsEl.parentElement.querySelector('.check-btn');
+  if (checkBtn) {
+    checkBtn.addEventListener('click', function() {
+      if (optionsEl.dataset.checked === 'true') return;
+      const selected = optionsEl.querySelector('.option.selected');
+      if (!selected) return;
+      optionsEl.dataset.checked = 'true';
+      opts.forEach(o => o.classList.add('disabled'));
+      this.disabled = true;
+      const feedback = optionsEl.parentElement.querySelector('.feedback');
+      if (selected.dataset.value === correct) {
+        selected.classList.add('correct');
+        if (feedback) { feedback.textContent = '\u2713 Correct!'; feedback.className = 'feedback correct'; }
+      } else {
+        selected.classList.add('wrong');
+        const correctOpt = optionsEl.querySelector(`.option[data-value="${correct}"]`);
+        if (correctOpt) correctOpt.classList.add('correct');
+        if (feedback) { feedback.textContent = '\u2717 Incorrect. The correct answer is ' + correct; feedback.className = 'feedback wrong'; }
+      }
+    });
+  }
+});
+
+// Error Correction — MCQ style
+document.querySelectorAll('.error-word').forEach(el => {
+  el.addEventListener('click', function() {
+    if (this.classList.contains('answered-correct') || this.classList.contains('answered-wrong')) return;
+    document.querySelectorAll('.error-word.selected').forEach(e => e.classList.remove('selected'));
+    this.classList.add('selected');
+    const body = this.closest('.part2-body');
+    if (body) body.classList.add('panel-active');
+    const expArea = document.querySelector('.side-panel .ex-content');
+    if (!expArea) return;
+    const q = this.dataset.q;
+    const correct = this.dataset.correct;
+    const options = this.dataset.options.split(',');
+    const explain = this.dataset.explain;
+    let html = '<span class="ex-q">Q' + q + ':</span> <strong style="color:#dc2626">' + this.textContent + '</strong> <span class="ex-arrow">&rarr;</span> Pick the correct word:';
+    html += '<div class="error-options">';
+    options.forEach(opt => {
+      html += '<span class="error-option" data-opt="' + opt + '">' + opt + '</span>';
+    });
+    html += '</div>';
+    expArea.innerHTML = html;
+    expArea.querySelectorAll('.error-option').forEach(btn => {
+      btn.addEventListener('click', function(ev) {
+        ev.stopPropagation();
+        if (this.classList.contains('disabled')) return;
+        const picked = this.dataset.opt;
+        const allOpts = this.parentElement.querySelectorAll('.error-option');
+        allOpts.forEach(o => o.classList.add('disabled'));
+        if (picked === correct) {
+          this.classList.add('chosen-correct');
+          expArea.innerHTML += '<div style="margin-top:clamp(6px,.6vw,10px);color:#16a34a;font-weight:600">✓ ' + explain + '</div>';
+          el.classList.remove('selected');
+          el.classList.add('answered-correct');
+        } else {
+          this.classList.add('chosen-wrong');
+          allOpts.forEach(o => { if (o.dataset.opt === correct) o.classList.add('show-correct'); });
+          expArea.innerHTML += '<div style="margin-top:clamp(6px,.6vw,10px);color:#16a34a;font-weight:600">✓ ' + explain + '</div>';
+          el.classList.remove('selected');
+          el.classList.add('answered-wrong');
+        }
+      });
+    });
+  });
+});
+
+// Answer Key Reveal
+document.querySelectorAll('.answer-item').forEach(item => {
+  item.addEventListener('click', function() {
+    const answerEl = this.querySelector('.q-answer');
+    if (answerEl) {
+      answerEl.classList.toggle('hidden');
+      this.classList.toggle('revealed');
+    }
+  });
+});
+
+function revealAllAnswers(btn) {
+  const container = btn.parentElement.querySelector('.answer-table');
+  if (!container) return;
+  if (btn.textContent === 'Hide All Answers') {
+    container.querySelectorAll('.q-answer:not(.hidden)').forEach(el => {
+      el.classList.add('hidden');
+      el.closest('.answer-item').classList.remove('revealed');
+    });
+    btn.textContent = 'Reveal All Answers';
+  } else {
+    container.querySelectorAll('.q-answer.hidden').forEach(el => {
+      el.classList.remove('hidden');
+      el.closest('.answer-item').classList.add('revealed');
+    });
+    btn.textContent = 'Hide All Answers';
+  }
+}
+
+// Table Fill
+function fillBlank(el) {
+  if (el.classList.contains('filled')) {
+    el.textContent = '';
+    el.classList.remove('filled');
+    return;
+  }
+  const answer = el.dataset.answer;
+  el.textContent = answer;
+  el.classList.add('filled');
+}
+
+// Short Answer Fill
+function fillShort(el) {
+  if (el.classList.contains('filled')) {
+    el.textContent = '';
+    el.classList.remove('filled');
+    return;
+  }
+  const answer = el.dataset.answer;
+  el.textContent = answer;
+  el.classList.add('filled');
+}
+
+// Gap Fill
+function getNextEmptyGap() {
+  const gaps = document.querySelectorAll('.gap-slot:not(.filled)');
+  return gaps.length > 0 ? gaps[0] : null;
+}
+
+function handleGapClick(el) {
+  if (!el.classList.contains('filled')) return;
+  const cardId = el.dataset.card;
+  document.querySelectorAll('.sentence-card[data-card="' + cardId + '"]').forEach(c => c.classList.remove('placed'));
+  el.textContent = '[' + el.dataset.gap + ']';
+  el.classList.remove('filled');
+  el.dataset.card = '';
+  document.querySelectorAll('.feedback').forEach(fb => fb.textContent = '');
+}
+
+function handleCardClick(el) {
+  if (el.classList.contains('placed')) return;
+  const nextGap = getNextEmptyGap();
+  if (!nextGap) return;
+  const cardId = el.dataset.card;
+  const cardText = el.textContent.replace(/^[A-H]\s*/, '').trim();
+  nextGap.textContent = cardText;
+  nextGap.dataset.card = cardId;
+  nextGap.classList.add('filled');
+  document.querySelectorAll('.sentence-card[data-card="' + cardId + '"]').forEach(c => c.classList.add('placed'));
+  document.querySelectorAll('.feedback').forEach(fb => fb.textContent = '');
+}
+
+function checkGaps() {
+  const gaps = document.querySelectorAll('.gap-slot');
+  const feedbacks = document.querySelectorAll('.feedback');
+  let allFilled = true;
+  let correct = 0;
+  gaps.forEach(gap => {
+    if (!gap.classList.contains('filled')) {
+      allFilled = false;
+      return;
+    }
+    if (gap.dataset.card === gap.dataset.expected) {
+      correct++;
+      gap.style.borderBottomColor = '#16a34a';
+      gap.style.background = '#dcfce7';
+    } else {
+      gap.style.borderBottomColor = '#dc2626';
+      gap.style.background = '#fee2e2';
+    }
+  });
+  if (!allFilled) {
+    feedbacks.forEach(fb => { fb.textContent = 'Please fill all gaps first.'; fb.className = 'feedback wrong'; });
+    return;
+  }
+  if (correct === gaps.length) {
+    feedbacks.forEach(fb => { fb.textContent = '\u2713 All correct!'; fb.className = 'feedback correct'; });
+  } else {
+    feedbacks.forEach(fb => { fb.textContent = correct + '/' + gaps.length + ' correct. Click filled gaps to return cards and try again.'; fb.className = 'feedback wrong'; });
+  }
+}
+
+// Restart
+function restartDeck() {
+  document.querySelectorAll('.slide').forEach(s => {
+    s.querySelectorAll('.options').forEach(o => {
+      o.dataset.checked = 'false';
+      o.querySelectorAll('.option').forEach(opt => {
+        opt.classList.remove('selected', 'correct', 'wrong', 'disabled');
+      });
+      const checkBtn = o.parentElement.querySelector('.check-btn');
+      if (checkBtn) { checkBtn.style.display = 'none'; checkBtn.disabled = false; }
+      const fb = o.parentElement.querySelector('.feedback');
+      if (fb) { fb.textContent = ''; fb.className = 'feedback'; }
+    });
+    s.querySelectorAll('.error-word').forEach(ew => ew.classList.remove('selected','answered-correct','answered-wrong'));
+    s.querySelectorAll('.part2-body').forEach(pb => pb.classList.remove('panel-active'));
+    s.querySelectorAll('.answer-item').forEach(ai => ai.classList.remove('revealed'));
+    s.querySelectorAll('.q-answer').forEach(qa => qa.classList.add('hidden'));
+    s.querySelectorAll('.reveal-all-btn').forEach(btn => btn.textContent = 'Reveal All Answers');
+    s.querySelectorAll('.blank-cell').forEach(bc => {
+      if (bc.classList.contains('filled')) {
+        bc.textContent = '';
+        bc.classList.remove('filled');
+      }
+    });
+    s.querySelectorAll('.sb-cell').forEach(sc => {
+      if (sc.classList.contains('filled')) {
+        sc.textContent = '';
+        sc.classList.remove('filled');
+      }
+    });
+    s.querySelectorAll('.gap-slot').forEach(gs => {
+      gs.textContent = '[' + gs.dataset.gap + ']';
+      gs.classList.remove('filled');
+      gs.style.borderBottomColor = '';
+      gs.style.background = '';
+      delete gs.dataset.card;
+    });
+    s.querySelectorAll('.sentence-card').forEach(sc => sc.classList.remove('placed'));
+    s.querySelectorAll('.feedback').forEach(fb => { fb.textContent = ''; fb.className = 'feedback'; });
+  });
+  const expArea = document.querySelector('.side-panel .ex-content');
+  if (expArea) expArea.innerHTML = '<span style="color:#94a3b8">Click an underlined word, then pick the correct answer.</span>';
+  goToSlide(0);
+}
+
+// Font Resize
+let fontLevel = 0;
+function adjustFont(delta) {
+  const newLevel = fontLevel + delta;
+  if (newLevel < -1 || newLevel > 4) return;
+  fontLevel = newLevel;
+  const html = document.documentElement;
+  html.className = '';
+  if (fontLevel === -1) html.classList.add('font-resize-1');
+  else if (fontLevel === 1) html.classList.add('font-resize-2');
+  else if (fontLevel === 2) html.classList.add('font-resize-3');
+  else if (fontLevel === 3) html.classList.add('font-resize-4');
+  document.getElementById('fontMinus').disabled = fontLevel === -1;
+  document.getElementById('fontPlus').disabled = fontLevel === 3;
+}
+
+
+
+// Per-slide font fitting
+function fitSlides() {
+  document.querySelectorAll('.slide:not(.title-slide)').forEach(slide => {
+    const body = slide.querySelector('.slide-body');
+    if (!body) return;
+    slide.style.overflow = 'visible';
+    void body.offsetHeight;
+    const maxH = body.clientHeight;
+    const contentH = body.scrollHeight;
+    const diff = contentH - maxH;
+    if (Math.abs(diff) <= 3) { slide.style.overflow = ''; return; }
+    // Binary search: find largest --text-fit that fits
+    let lo = diff > 0 ? 0.3 : 1.0;
+    let hi = diff > 0 ? 1.0 : 3.0;
+    for (let i = 0; i < 10; i++) {
+      const mid = (lo + hi) / 2;
+      slide.style.setProperty('--text-fit', mid);
+      void body.offsetHeight;
+      body.scrollHeight > maxH + 2 ? hi = mid : lo = mid;
+    }
+    slide.style.setProperty('--text-fit', lo);
+    slide.style.overflow = '';
+  });
+}
+
+init();
+fitSlides();
+</script>
+
+</body>
+</html>
